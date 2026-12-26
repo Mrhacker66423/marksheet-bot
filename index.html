@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Marksheet Pro | Student Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>marksheet<span class="brand-light">.pro</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-item" href="#students"><span class="nav-icon">♙</span> Students</a>
+      <a class="nav-item" href="#assistant"><span class="nav-icon">✳</span> Marki Assistant</a>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Need a hand?</strong>
+          <p>Ask Marki about your class performance.</p>
+          <a href="#assistant">Chat with Marki <span>↗</span></a>
+        </div>
+        <div class="profile">
+          <div class="avatar">MP</div>
+          <div><strong>My Classroom</strong><small>Administrator</small></div>
+          <span class="profile-dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="mobile-brand">marksheet<span>.pro</span></div>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button"
+            aria-label="Switch to dark theme" title="Switch theme"><span class="theme-toggle-icon"
+              id="themeIcon">☾</span><span class="theme-toggle-label" id="themeLabel">Dark mode</span></button>
+          <div class="top-avatar">MP</div>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <div class="eyebrow">CLASSROOM OVERVIEW</div>
+          <h1>Your classroom at a glance<span>.</span></h1>
+          <p class="subheading">Track student results, monitor progress and stay on top of performance.</p>
+        </div>
+        <button class="primary-btn" id="openAddStudent"><span>＋</span> Add new student</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Class statistics">
+        <article class="stat-card">
+          <div class="stat-top"><span>Total students</span><span class="stat-icon purple">♙</span></div>
+          <div class="stat-number" id="totalStudents">0</div>
+          <div class="stat-foot">Students in this class</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Passed students</span><span class="stat-icon green">✓</span></div>
+          <div class="stat-number" id="passedStudents">0</div>
+          <div class="stat-foot"><span class="mini-dot green-dot"></span> 40% or above</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Failed students</span><span class="stat-icon red">↘</span></div>
+          <div class="stat-number" id="failedStudents">0</div>
+          <div class="stat-foot"><span class="mini-dot red-dot"></span> Below 40%</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Class average</span><span class="stat-icon amber">％</span></div>
+          <div class="stat-number" id="classAverage">0<span class="number-unit">%</span></div>
+          <div class="stat-foot">Average percentage</div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel students-panel" id="students">
+          <div class="panel-heading">
+            <div>
+              <div class="eyebrow">STUDENT DIRECTORY</div>
+              <h2>Student results</h2>
+              <p>Manage and review individual student performance.</p>
+            </div>
+            <button class="outline-btn" id="addStudentSmall">＋ Add student</button>
+          </div>
+          <div class="table-toolbar">
+            <div class="search-box"><span>⌕</span><input id="studentSearch" type="search"
+                placeholder="Search students..." aria-label="Search students"></div>
+            <div class="result-count" id="resultCount">3 students</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>STUDENT</th>
+                  <th>SCIENCE</th>
+                  <th>ENGLISH</th>
+                  <th>TOTAL</th>
+                  <th>RESULT</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="studentTableBody"></tbody>
+            </table>
+            <div class="empty-state hidden" id="emptyState">
+              <div>♙</div><strong>No students found</strong>
+              <p>Try another name or add a new student.</p>
+            </div>
+          </div>
+          <div class="table-footer"><span>Maximum marks: <strong>200</strong></span><span>Passing percentage:
+              <strong>40%</strong></span></div>
+        </div>
+
+        <aside class="panel assistant-panel" id="assistant">
+          <div class="assistant-heading">
+            <div class="marki-avatar"><span>✳</span><i></i></div>
+            <div class="assistant-title">
+              <h2>Marki <span class="ai-pill">AI ASSISTANT</span></h2>
+              <p><span class="online-dot"></span> Online · Connected to your marksheet</p>
+            </div>
+            <button class="chat-clear" id="clearChat" type="button" title="Clear conversation"
+              aria-label="Clear conversation">↻</button>
+          </div>
+          <div class="assistant-intro">
+            <div class="eyebrow">YOUR PERSONAL CLASSROOM ASSISTANT</div>
+            <h3>Ask. Explore. Understand.</h3>
+            <p>I can analyse student results, calculate marks and explain class performance using your live marksheet
+              data.</p>
+          </div>
+          <div class="suggestion-label">QUICK PROMPTS <span>Tap to ask</span></div>
+          <div class="suggestions">
+            <button class="suggestion" data-question="Who is the overall topper?">🏆 &nbsp;Overall topper</button>
+            <button class="suggestion" data-question="Show me all failed students">📋 &nbsp;Failed students</button>
+            <button class="suggestion" data-question="What is the class average percentage?">％ &nbsp;Class
+              average</button>
+            <button class="suggestion" data-question="How many students are in the class?">♙ &nbsp;Student
+              count</button>
+          </div>
+          <div class="chat-divider"><span>CONVERSATION</span><span class="live-context">● LIVE DATA</span></div>
+          <div class="chat-messages" id="chatMessages" aria-live="polite" aria-relevant="additions">
+            <div class="chat-message bot-message">
+              <div class="mini-marki">✳</div>
+              <div class="message-stack">
+                <div class="message-author">Marki <span>just now</span></div>
+                <div class="message-bubble">Hi, I'm Marki, your marksheet assistant. Ask me about student marks, results, toppers or class performance.</div>
+              </div>
+            </div>
+          </div>
+          <form class="chat-form" id="chatForm">
+            <input id="chatInput" type="text" autocomplete="off" placeholder="Message Marki…"
+              aria-label="Message Marki">
+            <button type="submit" aria-label="Send message"><span>↑</span></button>
+          </form>
+          <div class="chat-bottom"><span><b>↵</b> Enter to send</span><span><i></i> Marki uses marksheet data
+              only</span></div>
+        </aside>
+      </section>
+      <footer class="footer"><span>© 2026 Marksheet Pro</span><span>Built for smarter classroom management
+          <b>✦</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow">STUDENT DIRECTORY</div>
+          <h2 id="modalTitle">Add new student</h2>
+          <p>Enter the student's details below.</p>
+        </div><button class="close-btn" id="closeModal" aria-label="Close">×</button>
+      </div>
+      <form id="studentForm">
+        <label for="studentName">Student name</label><input id="studentName" type="text" maxlength="40"
+          placeholder="e.g. Ahmed Khan" required>
+        <div class="form-two">
+          <div><label for="scienceMarks">Science marks <span>/ 100</span></label><input id="scienceMarks" type="number"
+              min="0" max="100" step="1" placeholder="0 - 100" required></div>
+          <div><label for="englishMarks">English marks <span>/ 100</span></label><input id="englishMarks" type="number"
+              min="0" max="100" step="1" placeholder="0 - 100" required></div>
+        </div>
+        <div class="form-note">Total marks: 200 · Passing percentage: 40%</div>
+        <div class="modal-actions"><button type="button" class="outline-btn" id="cancelModal">Cancel</button><button
+            type="submit" class="primary-btn">Add student <span>→</span></button></div>
+        <p class="form-error" id="formError" role="alert"></p>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+  <script src="engine.js"></script>
+  <script src="marki.js"></script>
+</body>
+
+</html>
